@@ -1,4 +1,9 @@
-set OPENSSL_ROOT_DIR=E:\dependancy\openssl\win64
-set OPENSSL_LIBRARIES=E:\dependancy\openssl\win64\lib\VC
+#!/usr/bin/env bash
+# Build on Windows from Git Bash. Takes the same options as build-win.ps1:
+#   ./build-win.sh [-Config Debug] [-InstallDir D:/sdk/rabbitmq-c]
+set -euo pipefail
 
-cmake -G "Visual Studio 17 2026" -A x64 -DBUILD_SHARED_LIBS=OFF -DOPENSSL_ROOT_DIR=%OPENSSL_ROOT_DIR% -DOPENSSL_LIBRARIES=%OPENSSL_LIBRARIES% -DBUILD_TOOLS=OFF -DBUILD_EXAMPLES=OFF ..\
+SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass \
+    -File "$(cygpath -w "$SOURCE_DIR/build-win.ps1")" "$@"

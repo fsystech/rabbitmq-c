@@ -16,3 +16,7 @@
 *.am text eol=lf
 *.m4 text eol=lf
 
+
+# Shell scripts must keep LF to run on Linux
+build-win.sh text eol=lf
+build-linux.sh text eol=lf
